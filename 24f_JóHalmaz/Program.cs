@@ -28,18 +28,19 @@ namespace _24f_JóHalmaz
 			public void Add(int cucc)
 			{
 				int i = Helye(cucc);
-				if (i==lista.Count || this.lista[i]!=cucc)
+				if (i == lista.Count || this.lista[i] != cucc)
 				{
 					this.lista.Insert(i, cucc);
 				}
 			}
 
-			private int Helye(int cucc) {
+			private int Helye(int cucc)
+			{
 				int e = 0; // pszeudokódban 1
 				int v = lista.Count - 1; // pszeudokódban lista.Hossz
 				int k;
 
-				if (lista.Count==0)
+				if (lista.Count == 0)
 					return 0;
 
 				do
@@ -54,7 +55,7 @@ namespace _24f_JóHalmaz
 					{
 						v = k - 1;
 					}
-				} while (e<=v && lista[k]!=cucc);
+				} while (e <= v && lista[k] != cucc);
 
 				return cucc == lista[k] ? k : e;
 			}
@@ -67,16 +68,16 @@ namespace _24f_JóHalmaz
 
 			public bool Contains(int cucc) => lista[Helye(cucc)] == cucc;
 
-			public override string ToString() => "[ "+string.Join(", ", lista) + "]";
+			public override string ToString() => "[ " + string.Join(", ", lista) + "]";
 
-			public static JóHalmaz operator + (JóHalmaz A, JóHalmaz B) // Unió
+			public static JóHalmaz operator +(JóHalmaz A, JóHalmaz B) // Unió
 			{
-				List<int> eredménylista =  new List<int>(A.lista.Count + B.lista.Count);
+				List<int> eredménylista = new List<int>(A.lista.Count + B.lista.Count);
 
 				int i = 0;
 				int j = 0;
 
-				while (i<A.lista.Count && j<B.lista.Count)
+				while (i < A.lista.Count && j < B.lista.Count)
 				{
 					if (A.lista[i] < B.lista[j])
 					{
@@ -112,9 +113,73 @@ namespace _24f_JóHalmaz
 
 				return new JóHalmaz(eredménylista);
 			}
+
+			public static JóHalmaz operator *(JóHalmaz A, JóHalmaz B) // Metszet
+			{
+				List<int> eredménylista = new List<int>(A.lista.Count + B.lista.Count);
+
+				int i = 0;
+				int j = 0;
+
+				while (i < A.lista.Count && j < B.lista.Count)
+				{
+					if (A.lista[i] < B.lista[j])
+					{
+						i++;
+					}
+					else if (A.lista[i] > B.lista[j])
+					{
+						j++;
+					}
+					else
+					{
+						eredménylista.Add(A.lista[i]);
+						i++;
+						j++;
+					}
+				}
+
+				return new JóHalmaz(eredménylista);
+
+			}
+
+			public static JóHalmaz operator -(JóHalmaz A, JóHalmaz B) // Metszet
+			{
+				List<int> eredménylista = new List<int>(A.lista.Count + B.lista.Count);
+
+				int i = 0;
+				int j = 0;
+
+				while (i < A.lista.Count && j < B.lista.Count)
+				{
+					if (A.lista[i] < B.lista[j])
+					{
+						eredménylista.Add(A.lista[i]);
+						i++;
+					}
+					else if (A.lista[i] > B.lista[j])
+					{
+						j++;
+					}
+					else
+					{
+						i++;
+						j++;
+					}
+				}
+
+				while (i < A.lista.Count)
+				{
+					eredménylista.Add(A.lista[i]);
+					i++;
+				}
+
+				return new JóHalmaz(eredménylista);
+
+			}
 		}
 
-		static void Main(string[] args)
+			static void Main(string[] args)
 		{
 			JóHalmaz h = new JóHalmaz();
 			h.Add(3);
@@ -129,17 +194,19 @@ namespace _24f_JóHalmaz
 
 			Console.WriteLine(h);
 
-			JóHalmaz h = new JóHalmaz();
-			h.Add(3);
-			h.Add(1);
-			h.Add(9);
-			h.Add(8);
-			h.Add(7);
-			h.Add(10);
-			h.Add(4);
-			h.Add(3);
-			h.Add(2);
-
+			JóHalmaz g = new JóHalmaz();
+			g.Add(2);
+			g.Add(5);
+			g.Add(3);
+			g.Add(8);
+			g.Add(11);
+			g.Add(13);
+			g.Add(17);
+			Console.WriteLine(g);
+			Console.WriteLine(h + g);
+			Console.WriteLine(h * g);
+			Console.WriteLine(h - g);
+			Console.WriteLine(g - h);
 
 		}
 	}
